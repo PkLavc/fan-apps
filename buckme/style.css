@@ -2,3 +2,5 @@
 .disclaimer{font-size:10px;letter-spacing:0;line-height:1.4;color:#70697e;background:#f7f5fa;padding:9px 12px}
 
 .disclaimer{font-size:9px;line-height:1.2;padding:3px 5px;background:#f7f5fa;color:#70697e;letter-spacing:0}
+
+#splash .splash-logo{display:block;width:min(240px,65vw);height:auto;object-fit:contain;border-radius:0}#splash{background:#6e349c}.brandmark{display:inline-block;width:1em;height:1em;background:url('./logo.png') center 24%/175% auto no-repeat;color:transparent;font-size:32px;border-radius:5px;overflow:hidden;vertical-align:middle}

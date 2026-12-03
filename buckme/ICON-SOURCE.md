@@ -1,2 +1,1 @@
-Icon cropped from the original in-game UI as reproduced at https://www.gtavicecityhub.com/assets/img/hud/hud-mk-phone-open-buckme.webp
-Rockstar Games / Take-Two IP. Not an extracted game asset.
+Logo supplied by the user, restored from the original image using white foreground and a uniform purple background. Rockstar Games IP.

@@ -2,7 +2,7 @@ name: Verify public Fan Apps
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/verify-public.yml']
+    paths: ['.github/workflows/verify-public.yml', 'buckme/logo.png']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
           python - <<'PY'
           import hashlib, urllib.request, pathlib, sys
           base='https://pklavc.com/fan-apps/'
-          checks=[('',b'./buckme/original-icon.png'),('buckme/',b'./original-icon.png'),('buckme/original-icon.png',None),('buckme/icon-192.png',None),('ifruit/',b'./original/icon.png'),('ifruit/original/icon.png',None)]
+          checks=[('',b'./buckme/logo.png'),('buckme/',b'./logo.png'),('buckme/logo.png',None),('ifruit/',b'./original/icon.png'),('ifruit/original/icon.png',None)]
           failed=False
           for path, needle in checks:
               try:
