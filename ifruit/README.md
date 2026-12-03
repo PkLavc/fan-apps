@@ -1,9 +1,5 @@
-# iFruit — unofficial fan recreation
+# iFruit
 
-Independent PWA at /fan-apps/ifruit/, separate from BuckMe. Local-only interface previews, LS Customs garage/customization/plates, Chop screens, settings and original launcher shortcuts as local placeholders. No login, game integration, purchases or account access.
+Web restoration of the discontinued companion app. The launcher, Chop care and LS Customs use extracted original artwork where available. Local progress, vehicle customization, three playable walk modes, food, drinks, collars and tricks are stored in the browser. Food, drink, collar and trick costs are based on the original APK item_data.xml. Walk mechanics and timing are web reimplementations, not the original executable. The beach mode collects items instead of removing clothing. Rockstar account and live game synchronization are not connected.
 
-Visual reference: https://www.rockstargames.com/newswire/article/75o941131k8o95/the-free-gtav-ifruit-and-game-manual-companion-apps.html
-Historical screenshot references: https://www.gamingtarget.com/article.php?artid=13514 ; https://www.gamespot.com/articles/gtav-s-ifruit-app-hits-android/1100-6415817/
-Archived APK listing: https://www.apkmirror.com/apk/rockstar-games/grand-theft-auto-ifruit/
-
-All art and motion here were recreated in SVG/CSS; no archived APK binary or original game asset is bundled. Verify redistribution permission before adding extracted artwork. The fan interface is not a pixel-perfect restoration.
+The current original artwork ZIP remains in the root. Add `ifruit-assets-expanded.zip` to the root to automatically extract the 1,102 additional resources at build time and use their SHA-256 URLs. The public UI contains attribution in its footer. Ensure redistribution rights before public distribution of original resources.
