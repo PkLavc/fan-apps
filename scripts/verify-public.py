@@ -23,6 +23,13 @@ for attempt in range(12):
         assert html.index('<footer>') < html.index('<nav id="nav">'), 'Footer order'
         assert '#screen{flex:1 1 0;min-height:0;overflow-y:auto' in (root/'ifruit/style.css').read_text(), 'Scrollable screen missing'
         print('PASS footer before bottom navigation',flush=True)
+        for p in ('index.html','buckme/index.html','ifruit/index.html'):
+            html=(root/p).read_text()
+            html=re.sub(r'<(?:footer|div)[^>]*(?:class="(?:disclaimer|notice)")?[^>]*>Unofficial[^<]*</(?:footer|div)>','',html,flags=re.I)
+            assert not re.search(r'\b(?:fan[- ]made|fan app|unofficial)\b',html,re.I), f'Extra disclaimer: {p}'
+        for p in ('buckme/app.js','ifruit/app.js','ifruit/original.js','buckme/manifest.webmanifest','ifruit/manifest.webmanifest'):
+            assert not re.search(r'\b(?:fan[- ]made|fan app|fan-added|unofficial)\b',(root/p).read_text(),re.I), f'Extra disclaimer: {p}'
+        print('PASS disclaimer only in footer',flush=True)
         print('PASS deployment',expected,flush=True)
         sys.exit(0)
     except Exception as e:

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "BuckMe — Fan App",
+  "name": "BuckMe",
   "short_name": "BuckMe",
-  "description": "Unofficial fictional banking simulator. No real money.",
+  "description": "GTA$ accounts and transfers.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
