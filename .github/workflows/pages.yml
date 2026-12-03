@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -31,6 +32,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .pages-dist
+      - name: Wait for default branch Pages deployment if enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HEAD_SHA="$(git rev-parse HEAD)"
+          export HEAD_SHA
+          python3 - <<'PY'
+          import os, time, json, subprocess
+          sha=os.environ['HEAD_SHA']
+          endpoint=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs?head_sha={sha}&per_page=100"
+          for attempt in range(90):
+              runs=json.loads(subprocess.check_output(['gh','api',endpoint]))['workflow_runs']
+              native=[r for r in runs if r['name']=='pages build and deployment']
+              if native and all(r['status']=='completed' for r in native):
+                  print('Default Pages deployment completed; hashed artifact will publish after it.',flush=True)
+                  break
+              if not native and attempt>=5:
+                  print('No default branch deploy detected; using custom Pages deployment.',flush=True)
+                  break
+              print('Waiting for default Pages deployment',flush=True)
+              time.sleep(5)
+          else:
+              raise SystemExit('Default Pages deployment did not finish; refusing racing deploy')
+          PY
       - name: Reject stale builds
         run: |
           git fetch origin main --quiet
