@@ -111,7 +111,7 @@
    ready=true;
    if(typeof render==='function'){const previous=render;render=function(){previous();enhance()}}
    enhance();loading?.remove();
-  }catch(error){console.error('iFruit original assets',error);if(loading){loading.querySelector('span').textContent='Original assets could not load.';loading.querySelector('button').hidden=false}}
+  }catch(error){console.error('iFruit original assets',error);if(loading){loading.setAttribute('aria-label','Unable to load iFruit resources');loading.querySelector('button').hidden=false}}
  }
  document.addEventListener('click',e=>{
   const button=e.target.closest('button.tile[data-go]');

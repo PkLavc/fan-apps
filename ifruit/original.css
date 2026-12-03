@@ -1,5 +1,6 @@
-#original-loading{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;background:#333;font-size:13px;padding:30px;text-align:center}
+#original-loading{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:0;color:#fff;background:#333;padding:30px;text-align:center}
 #original-loading img{width:76px;height:76px;border-radius:16px}
+#original-loading button{position:absolute;top:calc(50% + 60px);left:50%;transform:translateX(-50%)}
 #original-loading button[hidden]{display:none}
 #phone.home.original-ready{background:var(--original-wallpaper) center/cover}
 .original-ready.home header{background:var(--original-topbar) center/100% 100% no-repeat;height:48px;box-shadow:none}
