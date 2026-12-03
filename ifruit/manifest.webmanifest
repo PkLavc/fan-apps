@@ -9,10 +9,9 @@
   "theme_color": "#465d62",
   "icons": [
     {
-      "src": "https://cdn.aptoide.com/imgs/0/8/c/08c604bf243a7b93603bf1e64b332d63_icon.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "original/icon.png",
+      "sizes": "96x96",
+      "type": "image/png"
     }
   ]
 }
