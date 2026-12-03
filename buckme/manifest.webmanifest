@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "BuckMe — Fan App",
+  "name": "BuckMe \u2014 Fan App",
   "short_name": "BuckMe",
   "description": "Unofficial fictional banking simulator. No real money.",
   "start_url": "./",
@@ -10,10 +10,14 @@
   "theme_color": "#5020b5",
   "icons": [
     {
-      "src": "https://gta.wiki/images/thumb/BuckMe-GTAVI-AppIcon.png/720px-BuckMe-GTAVI-AppIcon.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
