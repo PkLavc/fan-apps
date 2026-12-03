@@ -42,16 +42,20 @@
   if(w<1||w>5)w=1;
   el('#phone').style.setProperty('--original-wallpaper','url("'+srcs['wallpaper-'+w+'.jpg']+'")');
  }
- function video(name,title){
-  const dialog=document.createElement('dialog');dialog.className='original-dialog';
-  const close=document.createElement('button');close.textContent='Close';close.className='choice';close.onclick=()=>dialog.close();
-  const label=document.createElement('h2');label.textContent=title;
-  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.className='original-video';
-  dialog.append(label,v,close);document.body.append(dialog);dialog.addEventListener('close',()=>{v.pause();dialog.remove()},{once:true});dialog.showModal();
-  asset(name).then(u=>{if(dialog.isConnected)v.src=u}).catch(()=>{if(dialog.isConnected)label.textContent='Video unavailable'});
- }
- function addVideo(name,title){
-  const b=document.createElement('button');b.className='choice full';b.textContent='Original tutorial';b.onclick=()=>video(name,title);el('#screen').append(b);
+ function intro(target){
+  const name=target==='garage'?'customs.mp4':'chop.mp4';
+  if(!srcs[name]){go(target);return}
+  const dialog=document.createElement('dialog');dialog.className='original-intro';
+  const video=document.createElement('video');video.playsInline=true;video.setAttribute('playsinline','');video.preload='auto';video.src=srcs[name];
+  const skip=document.createElement('button');skip.className='intro-skip';skip.textContent='Skip';skip.type='button';
+  let finished=false;
+  function finish(){if(finished)return;finished=true;video.pause();dialog.close();dialog.remove();go(target)}
+  skip.onclick=finish;
+  video.addEventListener('ended',finish,{once:true});video.addEventListener('error',finish,{once:true});
+  video.addEventListener('click',()=>{if(video.paused)video.play().catch(finish);else finish()});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();finish()});
+  dialog.append(video,skip);document.body.append(dialog);dialog.showModal();
+  video.play().catch(()=>{video.muted=true;video.play().catch(finish)});
  }
  function enhance(){
   if(!ready)return;
@@ -77,9 +81,9 @@
    }
    if(frame!==still)timer=setTimeout(()=>{if(dog.isConnected)dog.src=srcs[still]},1800);
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)blinkTimer=setInterval(()=>{if(!dog.isConnected||dog.src!==srcs[still])return;dog.src=srcs['chop-blink.png'];setTimeout(()=>{if(dog.isConnected&&dog.src===srcs['chop-blink.png'])dog.src=srcs[still]},150)},4500);
-   addVideo('chop.mp4','Chop the Dog');
+
   }
-  if(screen.querySelector('.garage-row'))addVideo('customs.mp4','Los Santos Customs');
+
   if(screen.querySelector('#platform')){
    const p=document.createElement('div');p.className='panel original-wallpapers';
    const label=document.createElement('h2');label.textContent='Wallpaper';p.append(label);
@@ -103,12 +107,17 @@
    const wanted=[...Object.values(names).map(n=>'cell_cell_button_'+n+'.png'),...Array.from({length:5},(_,i)=>'wallpaper-'+(i+1)+'.jpg'),'cell_cell_topbar.png','cell_cell_bottombar.png','splash_splash.png','chop-yard.png','chop-hills.png',still,'chop-blink.png','chop-happy.png','chop-beg.webp','chop-curious.webp','icons_bowlfood.png','icons_bowldrink.png','icons_ball.png','icons_bone.png'];
    for(const name of wanted)srcs[name]=await asset(name);
    const phone=el('#phone');phone.style.setProperty('--original-topbar','url("'+srcs['cell_cell_topbar.png']+'")');phone.style.setProperty('--original-bottom','url("'+srcs['cell_cell_bottombar.png']+'")');phone.style.setProperty('--original-yard','url("'+srcs['chop-yard.png']+'")');
+   await Promise.all(['customs.mp4','chop.mp4'].map(async name=>{try{srcs[name]=await asset(name)}catch(e){console.warn('Intro unavailable',name,e)}}));
    ready=true;
    if(typeof render==='function'){const previous=render;render=function(){previous();enhance()}}
    enhance();loading?.remove();
   }catch(error){console.error('iFruit original assets',error);if(loading){loading.querySelector('span').textContent='Original assets could not load.';loading.querySelector('button').hidden=false}}
  }
- document.addEventListener('click',e=>{lastAction=e.target.closest('[data-action]')?.dataset.action||''},true);
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('button.tile[data-go]');
+  if(ready&&button&&el('#phone').classList.contains('home')&&['garage','chop'].includes(button.dataset.go)){e.preventDefault();e.stopImmediatePropagation();intro(button.dataset.go);return}
+  lastAction=e.target.closest('[data-action]')?.dataset.action||'';
+ },true);
  el('#original-loading button')?.addEventListener('click',()=>location.reload());
  init();
 })();

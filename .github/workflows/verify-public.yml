@@ -2,7 +2,7 @@ name: Verify public Fan Apps
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/verify-public.yml', 'buckme/app.js', 'ifruit/app.js']
+    paths: ['.github/workflows/verify-public.yml', 'buckme/**', 'ifruit/**', 'index.html']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,15 +14,15 @@ jobs:
       - name: Check actual public responses and icon bytes
         run: |
           python - <<'PY'
-          import hashlib, urllib.request, pathlib, sys
+          import hashlib, urllib.request, pathlib, sys, time
           base='https://pklavc.com/fan-apps/'
           checks=[('',b'./buckme/logo.png'),('buckme/',b'./logo.png'),('buckme/logo.png',None),('ifruit/',b'./original/icon.png'),('ifruit/original/icon.png',None)]
           failed=False
-          for path in ['buckme/app.js','ifruit/app.js']:
+          for path in ['buckme/app.js','ifruit/app.js','ifruit/original.js','ifruit/original.css','ifruit/sw.js','buckme/sw.js','ifruit/updates.js','buckme/updates.js']:
               checks.append((path,None))
           for path, needle in checks:
               try:
-                  req=urllib.request.Request(base+path,headers={'User-Agent':'FanApps-public-verification/1.0','Cache-Control':'no-cache'})
+                  req=urllib.request.Request(base+path+'?verify='+str(time.time_ns()),headers={'User-Agent':'FanApps-public-verification/1.0','Cache-Control':'no-cache'})
                   with urllib.request.urlopen(req,timeout=20) as r:
                       data=r.read()
                       print(f'{base+path} HTTP {r.status} {r.headers.get("Content-Type")} {len(data)} bytes final URL {r.url}',flush=True)
@@ -32,7 +32,7 @@ jobs:
                       else:
                           local=pathlib.Path(path).read_bytes()
                           if path.endswith('.png'): assert data.startswith(b'\x89PNG\r\n\x1a\n'), 'Not PNG'
-                          assert hashlib.sha256(data).digest()==hashlib.sha256(local).digest(), 'Public PNG differs from repository'
+                          assert hashlib.sha256(data).digest()==hashlib.sha256(local).digest(), 'Published file differs from repository'
                       print('PASS',flush=True)
               except Exception as e:
                   print(f'FAIL {path}: {e}',flush=True)

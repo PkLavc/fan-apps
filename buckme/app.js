@@ -49,5 +49,5 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-dir]
 document.addEventListener('input',e=>{if(e.target.id==='search')renderContacts(e.target.value)});
 document.addEventListener('keydown',e=>{if(screen==='amount'&&!$('#dialog').open&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();changeAmount(e.key==='ArrowRight'?1:-1)}});
 window.addEventListener('storage',e=>{if(e.key===key){state=load();go('home')}});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+
 render();

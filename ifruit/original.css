@@ -15,9 +15,11 @@
 .original-ball{left:auto;right:15%}
 .original-action-icon{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:6px}
 .original-ready .choices .choice{display:inline-flex;align-items:center}
-.original-ready .nav{background:var(--original-bottom) center/100% 100% no-repeat}
+.original-ready .nav{background:linear-gradient(#343638 0%,#202123 48%,#111213 100%);border-top:1px solid #5d6062;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:3px 4px;gap:2px}.original-ready .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:55px;gap:3px;line-height:1.2;font-size:11px;padding:5px 1px;white-space:nowrap}.original-ready .nav button b{font-size:20px;line-height:1.1}.original-ready #nav:empty{display:none}
 .original-ready footer{font-size:9px;padding:3px 5px}
 .original-ready.home footer{background:#d2e6e5cb;color:#456269}
+.tile{text-decoration:none}.original-ready footer{flex:none;text-align:center;line-height:1.3;min-height:0;padding:3px 5px}
+.original-ready:not(.home) header{background:linear-gradient(#637b80,#344b50);flex:none}.original-ready:not(.home) header h1{font-size:clamp(17px,5vw,25px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .original-dialog{width:min(92vw,520px);max-height:90dvh;padding:14px;color:#eee;background:#222;border:1px solid #666;border-radius:8px}
 .original-dialog::backdrop{background:#000b}
 .original-dialog h2{font-size:17px}
@@ -26,3 +28,5 @@
 .wallpaper-options button{padding:2px;background:#333;border:1px solid #777;border-radius:4px}
 .wallpaper-options img{width:100%;height:auto;display:block;border-radius:2px}
 .wallpaper-options .active{border-color:#8dcaff;outline:1px solid #8dcaff}
+
+.original-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000;overflow:hidden}.original-intro::backdrop{background:#000}.original-intro[open]{display:grid;place-items:center}.original-intro video{width:100%;height:100%;object-fit:contain;display:block}.intro-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid #ffffff66;border-radius:5px;padding:8px 16px;background:#0009;color:white;font:inherit}
