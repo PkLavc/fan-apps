@@ -12,7 +12,7 @@ header{flex:0 0 auto;min-height:44px;height:44px;padding:0 11px;gap:0;background
 header button{height:44px;min-height:0;min-width:34px;width:34px;padding:0;display:grid;place-items:center;font-size:26px;line-height:1}
 header h1{font-size:16px;font-weight:700;letter-spacing:0}.header-spacer{width:34px;flex:none}
 .brandmark{width:19px;height:21px;font-size:0;transform:none;display:block;background:var(--purple);mask:url('./symbol.svg') center/contain no-repeat;-webkit-mask:url('./symbol.svg') center/contain no-repeat;border-radius:0}
-.avatars{padding-right:3px}.avatar{width:26px;height:26px;border:1.5px solid #efe9f2;font-size:10px}.avatars .avatar+ .avatar{margin-left:-5px}.avatar.portrait-jason{background:#9f8b80 url('./jason.png') center/cover no-repeat}.avatar.portrait-lucia{background:#bf8e9a url('./lucia.png') center/cover no-repeat}
+.avatars{padding-right:3px}.avatar{width:26px;height:26px;border:1.5px solid #efe9f2;font-size:10px}.avatars .avatar+ .avatar{margin-left:-5px}.avatar.portrait-jason{background-image:none}.avatar.portrait-lucia{background-image:none}
 #screen{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:10px 12px 12px;animation:none}
 .card{border-radius:11px;margin:0 0 8px;padding:9px;background:#f3eff5}
 .checking{height:auto;aspect-ratio:2.05;min-height:112px;max-height:210px;border:1px solid #5722ac;background:linear-gradient(155deg,#6025cf 0%,#7620cd 55%,#bc30cc 100%);padding:9px 10px 8px;justify-content:space-between;color:#fff;border-radius:11px}
@@ -64,8 +64,32 @@ html,body{background:#fff}
 #header .avatars{gap:0;align-items:center}
 #header .avatars .avatar{width:24px;height:24px;opacity:1;filter:none;box-shadow:none;transform:none;border:1px solid #fff}
 #header .avatars .avatar+ .avatar{margin-left:-3px}
-.avatar.portrait-jason,#header .avatars .avatar.portrait-jason{background-color:#9f8b80;background-image:url('./jason.png');background-position:center;background-size:cover;background-repeat:no-repeat}
-.avatar.portrait-lucia,#header .avatars .avatar.portrait-lucia{background-color:#bf8e9a;background-image:url('./lucia.png');background-position:center;background-size:cover;background-repeat:no-repeat}
+.avatar.portrait-jason,#header .avatars .avatar.portrait-jason{background-color:#9f8b80;background-image:none;background-position:center;background-size:cover;background-repeat:no-repeat}
+.avatar.portrait-lucia,#header .avatars .avatar.portrait-lucia{background-color:#bf8e9a;background-image:none;background-position:center;background-size:cover;background-repeat:no-repeat}
 @media(display-mode:standalone){#header{height:60px;min-height:60px;padding-top:10px}}
 .family-status .muted+.muted{margin-top:4px}
 .family-status .progress{margin:10px auto 6px}
+
+#header .avatar.illustrated-profile{background:none;border:1px solid white;overflow:hidden}
+.avatar.illustrated-profile svg{width:100%;height:100%;display:block;flex:none}
+.savings-mascot{background:none!important;animation:none;overflow:visible}
+.savings-mascot svg{display:block;width:100%;height:100%;overflow:visible}
+.mascot-body{transform-box:fill-box;transform-origin:center bottom;animation:mascot-breathe 3s ease-in-out infinite}
+.mascot-eyes{transform-box:fill-box;transform-origin:center;animation:mascot-blink 4.3s linear infinite}
+.falling-coin{animation:coin-drop 2.4s ease-in infinite;transform-origin:center}
+.mood-sad .falling-coin{animation-duration:3.6s}
+.mood-smile .mascot-body{animation:mascot-hop 2.4s ease-in-out infinite}
+.mood-grin .mascot-body,.mood-delighted .mascot-body,.mood-rich .mascot-body{animation:mascot-hop 1.7s ease-in-out infinite}
+.mood-rich .falling-coin{animation-duration:1s}
+.celebrate .mascot-body{animation:goal-hop .8s cubic-bezier(.3,.9,.5,1) 3}
+.celebrate .savings-coin{transform-box:fill-box;transform-origin:center;animation:coin-pop .95s ease-in-out 3;animation-delay:var(--coin-delay)}
+.goal-celebration{background:#f2edf8;border-radius:10px;text-align:center;padding:12px;display:flex;align-items:center;flex-direction:column;gap:3px;color:var(--purple);margin-bottom:12px}
+.goal-celebration .savings-mascot{width:96px;height:102px}
+.goal-celebration strong{font-size:20px}.goal-celebration small{color:var(--muted)}
+@keyframes mascot-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025,.975)}}
+@keyframes mascot-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+@keyframes mascot-hop{0%,65%,100%{transform:translateY(0)}77%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes coin-drop{0%{transform:translateY(-16px) scale(.8);opacity:0}15%{opacity:1}70%{transform:translateY(80px) scale(1);opacity:1}75%,100%{transform:translateY(82px);opacity:0}}
+@keyframes goal-hop{0%,100%{transform:translateY(0)}25%{transform:scale(1.08,.92)}55%{transform:translateY(-14px) scale(.94,1.06)}}
+@keyframes coin-pop{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--coin-x),calc(-18px - var(--coin-y))) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.mascot-body,.mascot-eyes,.falling-coin,.savings-coin{animation:none!important}.falling-coin{display:none}}
