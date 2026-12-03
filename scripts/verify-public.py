@@ -1,0 +1,27 @@
+import hashlib, pathlib, sys, json, time, urllib.request, re
+base='https://pklavc.com/fan-apps/'
+root=pathlib.Path('.pages-dist')
+expected=json.loads((root/'.well-known/site-deployment.json').read_text())['commit']
+paths=['index.html','buckme/index.html','ifruit/index.html','buckme/app.js','ifruit/app.js','ifruit/original.js','buckme/sw.js','ifruit/sw.js','buckme/logo.png','ifruit/original/icon.png','buckme/updates.js','ifruit/updates.js','buckme/manifest.webmanifest','ifruit/manifest.webmanifest']
+def fetch(path):
+    url=base+path+'?verify='+str(time.time_ns())
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'FanApps-public-verification/2.0'}),timeout=20) as r:
+        if r.status!=200: raise RuntimeError(f'{url}: {r.status}')
+        return r.read()
+for attempt in range(12):
+    try:
+        live=json.loads(fetch('.well-known/site-deployment.json'))
+        assert live['commit']==expected, f"Expected {expected}, found {live['commit']}"
+        for p in paths:
+            content=fetch(p)
+            assert hashlib.sha256(content).digest()==hashlib.sha256((root/p).read_bytes()).digest(), f'Mismatch: {p}'
+            print('PASS',p,flush=True)
+        for p in ('index.html','buckme/index.html','ifruit/index.html'):
+            content=(root/p).read_text()
+            assert re.search(r'\?v=[0-9a-f]{10}["\']',content),f'No SHA-256 refs: {p}'
+        print('PASS deployment',expected,flush=True)
+        sys.exit(0)
+    except Exception as e:
+        print('Attempt',attempt+1,str(e),flush=True)
+        if attempt<11: time.sleep(10)
+sys.exit(1)
