@@ -2,7 +2,7 @@ import hashlib, pathlib, sys, json, time, urllib.request, re
 base='https://pklavc.com/fan-apps/'
 root=pathlib.Path('.pages-dist')
 expected=json.loads((root/'.well-known/site-deployment.json').read_text())['commit']
-paths=['index.html','buckme/index.html','ifruit/index.html','buckme/app.js','ifruit/app.js','ifruit/original.js','buckme/sw.js','ifruit/sw.js','buckme/logo.png','ifruit/original/icon.png','buckme/updates.js','ifruit/updates.js','buckme/manifest.webmanifest','ifruit/manifest.webmanifest']
+paths=['index.html','buckme/index.html','ifruit/index.html','buckme/app.js','ifruit/app.js','ifruit/original.js','ifruit/style.css','ifruit/original.css','buckme/sw.js','ifruit/sw.js','buckme/logo.png','ifruit/original/icon.png','buckme/updates.js','ifruit/updates.js','buckme/manifest.webmanifest','ifruit/manifest.webmanifest']
 def fetch(path):
     url=base+path+'?verify='+str(time.time_ns())
     with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'FanApps-public-verification/2.0'}),timeout=20) as r:
@@ -19,6 +19,10 @@ for attempt in range(12):
         for p in ('index.html','buckme/index.html','ifruit/index.html'):
             content=(root/p).read_text()
             assert re.search(r'\?v=[0-9a-f]{10}["\']',content),f'No SHA-256 refs: {p}'
+        html=(root/'ifruit/index.html').read_text()
+        assert html.index('<footer>') < html.index('<nav id="nav">'), 'Footer order'
+        assert '#screen{flex:1 1 0;min-height:0;overflow-y:auto' in (root/'ifruit/style.css').read_text(), 'Scrollable screen missing'
+        print('PASS footer before bottom navigation',flush=True)
         print('PASS deployment',expected,flush=True)
         sys.exit(0)
     except Exception as e:
