@@ -2,7 +2,7 @@ import hashlib, pathlib, sys, json, time, urllib.request, re
 base='https://pklavc.com/fan-apps/'
 root=pathlib.Path('.pages-dist')
 expected=json.loads((root/'.well-known/site-deployment.json').read_text())['commit']
-paths=['index.html','buckme/index.html','ifruit/index.html','buckme/app.js','ifruit/app.js','ifruit/original.js','ifruit/expanded.js','ifruit/expanded.css','ifruit/style.css','ifruit/original.css','buckme/sw.js','ifruit/sw.js','buckme/logo.png','ifruit/original/icon.png','buckme/updates.js','ifruit/updates.js','buckme/manifest.webmanifest','ifruit/manifest.webmanifest']
+paths=['index.html','buckme/index.html','ifruit/index.html','buckme/app.js','buckme/style.css','buckme/symbol.svg','buckme/savings-mascot.svg','buckme/jason.png','buckme/lucia.png','ifruit/app.js','ifruit/original.js','ifruit/expanded.js','ifruit/expanded.css','ifruit/style.css','ifruit/original.css','buckme/sw.js','ifruit/sw.js','buckme/logo.png','ifruit/original/icon.png','buckme/updates.js','ifruit/updates.js','buckme/manifest.webmanifest','ifruit/manifest.webmanifest']
 def fetch(path):
     url=base+path+'?verify='+str(time.time_ns())
     with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'FanApps-public-verification/2.0'}),timeout=20) as r:
