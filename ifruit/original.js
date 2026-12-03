@@ -34,7 +34,7 @@
   if(!urls.has(name))urls.set(name,extract(name).then(b=>URL.createObjectURL(b)).catch(e=>{urls.delete(name);throw e}));
   return urls.get(name);
  }
- let srcs={};
+ let srcs={};window.ifruitOriginalArt=name=>srcs[name]||'';
  const still='chop-sit.png';
  function image(name,cl='',alt=''){const im=new Image();im.className=cl;im.alt=alt;im.src=srcs[name];return im}
  function wallpaper(){
@@ -72,7 +72,11 @@
   const yard=screen.querySelector('.yard'), oldDog=yard?.querySelector('.dog');
   if(yard&&oldDog){
    const frame=lastAction==='play'||lastAction==='train'?'chop-beg.webp':lastAction==='water'?'chop-curious.webp':lastAction==='feed'?'chop-happy.png':still;
-   const dog=image(frame,'dog-original','Chop');oldDog.replaceWith(dog);
+   const dog=image(frame,'dog-original','Chop');const collar=data.collar||'a',pose=data.careAnim||'';
+   const food=pose.startsWith('food-')?pose.slice(5).replace('doughnut','donut'):'';
+   const drink=pose.startsWith('drink-')?pose.slice(6):'';
+   const expanded=food?art('chop_unique_collar_a-chop_eat_'+food+'_0_chop_eat_'+food+'_0'):drink?art('chop_unique_collar_a-chop_drink_'+drink+'_0_chop_drink_'+drink+'_0'):art('chop_seated_collar_'+collar+'-chop_'+(pose==='trick-beg'?'beg_0_chop_beg_0':'sit_all_chop_sit_0'));
+   if(expanded)dog.src=expanded;oldDog.replaceWith(dog);if(pose){delete data.careAnim;save();setTimeout(()=>{if(dog.isConnected)dog.src=art('chop_seated_collar_'+collar+'-chop_sit_all_chop_sit_0')||srcs[still]},2500)}
    if(lastAction==='feed'||lastAction==='water')yard.append(image(lastAction==='feed'?'icons_bowlfood.png':'icons_bowldrink.png','original-bowl'));
    if(lastAction==='play')yard.append(image('icons_ball.png','original-ball'));
    for(const b of screen.querySelectorAll('[data-action]')){
@@ -108,9 +112,11 @@
    for(const name of wanted)srcs[name]=await asset(name);
    const phone=el('#phone');phone.style.setProperty('--original-topbar','url("'+srcs['cell_cell_topbar.png']+'")');phone.style.setProperty('--original-bottom','url("'+srcs['cell_cell_bottombar.png']+'")');phone.style.setProperty('--original-yard','url("'+srcs['chop-yard.png']+'")');
    await Promise.all(['customs.mp4','chop.mp4'].map(async name=>{try{srcs[name]=await asset(name)}catch(e){console.warn('Intro unavailable',name,e)}}));
+   for(const c of 'abcdef'){try{srcs['icons_collar_'+c+'.png']=await asset('icons_collar_'+c+'.png')}catch{}}
+   try{srcs['icons_chop.png']=await asset('icons_chop.png')}catch{}
    ready=true;
    if(typeof render==='function'){const previous=render;render=function(){previous();enhance()}}
-   enhance();loading?.remove();
+   render();loading?.remove();
   }catch(error){console.error('iFruit original assets',error);if(loading){loading.setAttribute('aria-label','Unable to load iFruit resources');loading.querySelector('button').hidden=false}}
  }
  document.addEventListener('click',e=>{

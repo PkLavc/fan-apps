@@ -12,6 +12,8 @@ for(const name of ['index.html','favicon.svg','.nojekyll','buckme','ifruit','ifr
  const src=path.join(root,name);if(!fs.existsSync(src))throw new Error('Missing public asset '+name);
  fs.cpSync(src,path.join(out,name),{recursive:true,filter:p=>!/(^|\/)(README\.md|ICON-SOURCE\.md)$/i.test(posix(p))});
 }
+const extraZip=path.join(root,'ifruit-assets-expanded.zip');
+if(fs.existsSync(extraZip)){execFileSync('python3',['-c',"import zipfile,sys,pathlib; z=zipfile.ZipFile(sys.argv[1]); root=pathlib.Path(sys.argv[2]); [(root/n).parent.mkdir(parents=True,exist_ok=True) or (root/n).write_bytes(z.read(n)) for n in z.namelist() if n.startswith('ifruit/restored/') and not n.endswith('/') and '..' not in pathlib.PurePosixPath(n).parts]",extraZip,out]);}
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)])}
 const ext=/\.(?:css|js|mjs|png|jpe?g|webp|svg|ico|gif|avif|woff2?|ttf|mp4|webm|zip|webmanifest|json)$/i;
 function versionURL(file,raw){
@@ -25,6 +27,8 @@ function versionURL(file,raw){
  return base+'?'+params.toString()+(fragment?'#'+fragment:'');
 }
 function edit(file,transform){fs.writeFileSync(file,transform(fs.readFileSync(file,'utf8')))}
+const expanded=path.join(out,'ifruit/expanded.js'), restored=path.join(out,'ifruit/restored');
+if(fs.existsSync(restored)){const map=Object.fromEntries(walk(restored).map(f=>[path.basename(f),'./restored/'+path.basename(f)+'?v='+hash(f)]));edit(expanded,s=>s.replace('/* ASSET_MAP */{}',JSON.stringify(map)));console.log('Original extended resources: '+Object.keys(map).length)}
 const files=walk(out);
 for(const file of files.filter(f=>f.endsWith('.webmanifest'))){
  const m=JSON.parse(fs.readFileSync(file,'utf8'));
@@ -44,7 +48,7 @@ for(const file of files.filter(f=>f.endsWith('.html'))){
 }
 for(const dir of ['buckme','ifruit']){
  const base=path.join(out,dir),sw=path.join(base,'sw.js'),html=path.join(base,'index.html');
- const assets=walk(base).filter(f=>ext.test(f)&&f!==sw).map(f=>'./'+posix(path.relative(base,f))).sort();
+ const assets=walk(base).filter(f=>ext.test(f)&&f!==sw&&!f.startsWith(path.join(base,'restored')+path.sep)).map(f=>'./'+posix(path.relative(base,f))).sort();
  const refs=assets.map(u=>versionURL(html,u));
  const digest=crypto.createHash('sha256').update(fs.readFileSync(html)).update(JSON.stringify(refs)).digest('hex').slice(0,10);
  const prefix='pklavc-'+dir+'-';
@@ -59,7 +63,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((aw
 self.addEventListener('fetch',e=>{const req=e.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname)||req.headers.has('range'))return;
 e.respondWith((async()=>{const c=await caches.open(CACHE);if(req.mode==='navigate'){try{const r=await network(u.href);if(r.ok){await c.put(home,r.clone());return r}if(r.status!==404)return r}catch{}return await c.match(home)||Response.error()}
 if(paths.has(u.href)){const hit=await c.match(u.href);if(hit)return hit;try{const r=await network(u.href);if(r.ok)await c.put(u.href,r.clone());return r}catch{return Response.error()}}
-try{return await network(u.href)}catch{return await c.match(byPath.get(u.pathname)||u.href)||Response.error()}})())});
+try{const r=await network(u.href);if(r.ok&&u.pathname.includes('/restored/'))await c.put(u.href,r.clone());return r}catch{return await c.match(u.href)||await c.match(byPath.get(u.pathname)||u.href)||Response.error()}})())});
 `);
 }
 const metadata=path.join(out,'.well-known');fs.mkdirSync(metadata,{recursive:true});
