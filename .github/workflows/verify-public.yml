@@ -2,7 +2,7 @@ name: Verify public Fan Apps
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/verify-public.yml', 'buckme/logo.png']
+    paths: ['.github/workflows/verify-public.yml', 'buckme/app.js', 'ifruit/app.js']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,8 @@ jobs:
           base='https://pklavc.com/fan-apps/'
           checks=[('',b'./buckme/logo.png'),('buckme/',b'./logo.png'),('buckme/logo.png',None),('ifruit/',b'./original/icon.png'),('ifruit/original/icon.png',None)]
           failed=False
+          for path in ['buckme/app.js','ifruit/app.js']:
+              checks.append((path,None))
           for path, needle in checks:
               try:
                   req=urllib.request.Request(base+path,headers={'User-Agent':'FanApps-public-verification/1.0','Cache-Control':'no-cache'})
@@ -29,7 +31,7 @@ jobs:
                           assert needle in data, 'Expected updated icon reference missing'
                       else:
                           local=pathlib.Path(path).read_bytes()
-                          assert data.startswith(b'\x89PNG\r\n\x1a\n'), 'Not PNG'
+                          if path.endswith('.png'): assert data.startswith(b'\x89PNG\r\n\x1a\n'), 'Not PNG'
                           assert hashlib.sha256(data).digest()==hashlib.sha256(local).digest(), 'Public PNG differs from repository'
                       print('PASS',flush=True)
               except Exception as e:
