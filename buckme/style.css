@@ -53,3 +53,19 @@ button.checking{outline:1px solid #56238f;outline-offset:2px;margin-top:2px;marg
 .app{background:linear-gradient(#fff 0 env(safe-area-inset-top),var(--bg) env(safe-area-inset-top));}
 #header .brandmark{background:#6427ca;opacity:1;filter:none}
 .checking .wordmark,.checking .money,.checking .pill{color:#fff;opacity:1;text-shadow:none}
+
+/* Separate the status-bar safe area from the actual, crisp app header. */
+html,body{background:#fff}
+.app{background:#fff;isolation:isolate}
+#screen{background:var(--bg)}
+#header{position:relative;isolation:isolate;z-index:5;flex-shrink:0;min-height:54px;height:54px;padding:5px 12px 0;background:#fff;box-shadow:none;border-bottom:1px solid #e4deed;opacity:1;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#header .brandmark{background:none;color:#6427ca;mask:none;-webkit-mask:none;width:22px;height:24px;transform:none;overflow:visible}
+#header .brandmark svg{display:block;width:100%;height:100%;shape-rendering:geometricPrecision}
+#header .avatars{gap:0;align-items:center}
+#header .avatars .avatar{width:24px;height:24px;opacity:1;filter:none;box-shadow:none;transform:none;border:1px solid #fff}
+#header .avatars .avatar+ .avatar{margin-left:-3px}
+.avatar.portrait-jason,#header .avatars .avatar.portrait-jason{background-color:#9f8b80;background-image:url('./jason.png');background-position:center;background-size:cover;background-repeat:no-repeat}
+.avatar.portrait-lucia,#header .avatars .avatar.portrait-lucia{background-color:#bf8e9a;background-image:url('./lucia.png');background-position:center;background-size:cover;background-repeat:no-repeat}
+@media(display-mode:standalone){#header{height:60px;min-height:60px;padding-top:10px}}
+.family-status .muted+.muted{margin-top:4px}
+.family-status .progress{margin:10px auto 6px}
