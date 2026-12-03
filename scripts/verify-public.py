@@ -23,6 +23,10 @@ for attempt in range(12):
         assert html.index('<footer>') < html.index('<nav id="nav">'), 'Footer order'
         assert '#screen{flex:1 1 0;min-height:0;overflow-y:auto' in (root/'ifruit/style.css').read_text(), 'Scrollable screen missing'
         print('PASS footer before bottom navigation',flush=True)
+        for p in ('buckme/jason.png','buckme/lucia.png'):
+            b=(root/p).read_bytes()
+            assert b.startswith(b'\x89PNG\r\n\x1a\n') and int.from_bytes(b[16:20],'big')>=96 and int.from_bytes(b[20:24],'big')>=96, f'Low-resolution portrait: {p}'
+        print('PASS high-resolution character portraits',flush=True)
         for p in ('index.html','buckme/index.html','ifruit/index.html'):
             html=(root/p).read_text()
             html=re.sub(r'<(?:footer|div)[^>]*(?:class="(?:disclaimer|notice)")?[^>]*>Unofficial[^<]*</(?:footer|div)>','',html,flags=re.I)
